@@ -3,7 +3,7 @@ type: service
 from: php
 guidance: GUIDANCE.md
 fromVersionConstraint: "^3.0.0"
-fromVersion: "3.4.7"
+fromVersion: "3.4.8"
 title: PHP (Drupal 11)
 labels:
 - drupal
@@ -11,20 +11,20 @@ labels:
 
 options:
 - version: '8.3'
-  tag: 8.3-r25
-  digest: sha256:6f08091905da79efdd6d0205946e811455f9370a45b44bc10e00851ca2efc929
-  devTag: 8.3-dev-r25
-  devDigest: sha256:ec6f68c18b2b833f0bff09e02bbbf637e1e3ff3af98947ca6d2406cb33f2f111
+  tag: 8.3-r26
+  digest: sha256:0a1ca0cd1f10158d120379d6fbc049b07a278712eb9e6e7d469d005d66b37dee
+  devTag: 8.3-dev-r26
+  devDigest: sha256:09fe9c73fb5aa8f2f161ebaabaeee81bbe9c881bac1480c0ef71200a1bf6fa9b
 - version: '8.4'
-  tag: 8.4-r25
-  digest: sha256:7ef4ba163632ffc098dbf320381b00e212465beb26cdfd46394b64fcf40b2980
-  devTag: 8.4-dev-r25
-  devDigest: sha256:248acc913582af374a0784ed7257b6788d79f059aa7537a4e3127214bca383e7
+  tag: 8.4-r26
+  digest: sha256:c24da39e2aa71f989bfa9431f3ef1b6d168e9492d1965c498a67b77b4d817e0f
+  devTag: 8.4-dev-r26
+  devDigest: sha256:521ad78bdef73246d5bc634d89304fe074f369753a28c60a839c3062d4efcff1
 - version: '8.5'
-  tag: 8.5-r25
-  digest: sha256:42d5a7ae96140f0956ce29427dc78a03eb08af004fc7a1306829f8e002d54e1c
-  devTag: 8.5-dev-r25
-  devDigest: sha256:8bb75d6e4f573d03887b40da59875a98c2f5e74455713f6fa472ecbd2398fe10
+  tag: 8.5-r26
+  digest: sha256:d74c4d98c1b20783eb4104f3ea168e212a1c02b1e2a1382528985c32cc3cfeb8
+  devTag: 8.5-dev-r26
+  devDigest: sha256:7edefe1499723b4b1ecb2be71051982a9d6bf6956d1eb2e43cdfc8b48447f293
   default: true
 derivatives:
 - name: drupal11-php-sshd
