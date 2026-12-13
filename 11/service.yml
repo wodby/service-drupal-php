@@ -11,20 +11,20 @@ labels:
 
 options:
 - version: '8.3'
-  tag: 8.3-r26
-  digest: sha256:0a1ca0cd1f10158d120379d6fbc049b07a278712eb9e6e7d469d005d66b37dee
-  devTag: 8.3-dev-r26
-  devDigest: sha256:09fe9c73fb5aa8f2f161ebaabaeee81bbe9c881bac1480c0ef71200a1bf6fa9b
+  tag: 8.3-r27
+  digest: sha256:8de9ea51f190df010bae6de33055ee31726d72a13ceb63cbc4541f23c40c0992
+  devTag: 8.3-dev-r27
+  devDigest: sha256:643a2c2d64e28b76e8402983af61b8f315b07a1b242f0a4d3a0233e694e17ebd
 - version: '8.4'
-  tag: 8.4-r26
-  digest: sha256:c24da39e2aa71f989bfa9431f3ef1b6d168e9492d1965c498a67b77b4d817e0f
-  devTag: 8.4-dev-r26
-  devDigest: sha256:521ad78bdef73246d5bc634d89304fe074f369753a28c60a839c3062d4efcff1
+  tag: 8.4-r27
+  digest: sha256:22c9fa1d86c8194a25ece4cb1c3d7072fd1db2601e365a0580644ee92f5a57fc
+  devTag: 8.4-dev-r27
+  devDigest: sha256:d7c2a1a637bb85e4b98a5790f2243e33c9da2248d94653ffc0ebaabc9d42eafd
 - version: '8.5'
-  tag: 8.5-r26
-  digest: sha256:d74c4d98c1b20783eb4104f3ea168e212a1c02b1e2a1382528985c32cc3cfeb8
-  devTag: 8.5-dev-r26
-  devDigest: sha256:7edefe1499723b4b1ecb2be71051982a9d6bf6956d1eb2e43cdfc8b48447f293
+  tag: 8.5-r27
+  digest: sha256:139ea46c9d85a802adde5fcb0a00d146f3d3b0160196c2f358a7cb2aca75c94b
+  devTag: 8.5-dev-r27
+  devDigest: sha256:4dc9e49624708f9238a4f784cf8d4e996db2b84c61faf97d60de489beabd762c
   default: true
 derivatives:
 - name: drupal11-php-sshd

@@ -11,21 +11,21 @@ labels:
 
 options:
 - version: '8.2'
-  tag: 8.2-r26
-  digest: sha256:c1149916f579a52e749eba3c3bfa5793fecb06589e54b6795597adbfeced8bfb
-  devTag: 8.2-dev-r26
-  devDigest: sha256:2362bf8278a417d9a40e4955ad1fb86a0390da256cef6e632c98407de40bcf56
+  tag: 8.2-r27
+  digest: sha256:7ab5aa692cd8569806a9848259f812b2b9263a29c91bee8780b9e4d01cb0c395
+  devTag: 8.2-dev-r27
+  devDigest: sha256:e99d490b25743c7d244bbbcdce9de3df750cd936787afad87bb20a15848ad3fd
 - version: '8.3'
-  tag: 8.3-r26
-  digest: sha256:0a1ca0cd1f10158d120379d6fbc049b07a278712eb9e6e7d469d005d66b37dee
-  devTag: 8.3-dev-r26
-  devDigest: sha256:09fe9c73fb5aa8f2f161ebaabaeee81bbe9c881bac1480c0ef71200a1bf6fa9b
+  tag: 8.3-r27
+  digest: sha256:8de9ea51f190df010bae6de33055ee31726d72a13ceb63cbc4541f23c40c0992
+  devTag: 8.3-dev-r27
+  devDigest: sha256:643a2c2d64e28b76e8402983af61b8f315b07a1b242f0a4d3a0233e694e17ebd
 - version: '8.4'
   default: true
-  tag: 8.4-r26
-  digest: sha256:c24da39e2aa71f989bfa9431f3ef1b6d168e9492d1965c498a67b77b4d817e0f
-  devTag: 8.4-dev-r26
-  devDigest: sha256:521ad78bdef73246d5bc634d89304fe074f369753a28c60a839c3062d4efcff1
+  tag: 8.4-r27
+  digest: sha256:22c9fa1d86c8194a25ece4cb1c3d7072fd1db2601e365a0580644ee92f5a57fc
+  devTag: 8.4-dev-r27
+  devDigest: sha256:d7c2a1a637bb85e4b98a5790f2243e33c9da2248d94653ffc0ebaabc9d42eafd
 derivatives:
 - name: drupal10-php-sshd
   icon: ssh
