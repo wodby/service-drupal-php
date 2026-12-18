@@ -12,10 +12,10 @@ labels:
 # Drupal 12 requires PHP 8.5.
 options:
 - version: '8.5'
-  tag: 8.5-r27
-  digest: sha256:139ea46c9d85a802adde5fcb0a00d146f3d3b0160196c2f358a7cb2aca75c94b
-  devTag: 8.5-dev-r27
-  devDigest: sha256:4dc9e49624708f9238a4f784cf8d4e996db2b84c61faf97d60de489beabd762c
+  tag: 8.5-r29
+  digest: sha256:c129d90c80149e4fc374f7322c86f88142e25fc88cbf692dc4da036de47fb546
+  devTag: 8.5-dev-r29
+  devDigest: sha256:055bd800c9e236e08991704cd50a719016e36b00e2e37f4dc9669a731590aa4b
   default: true
 derivatives:
 - name: drupal12-php-sshd
