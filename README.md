@@ -15,13 +15,31 @@ Use one of the boilerplates exposed by this service to start with compatible
 build configuration and Wodby CI:
 
 - [Drupal CMS](https://github.com/wodby/drupal-cms-template), the default for Drupal 11
-- [Vanilla Drupal](https://github.com/wodby/drupal-vanilla)
+- [Vanilla Drupal](https://github.com/wodby/drupal-vanilla), the default and only boilerplate for Drupal 12
 
 ## Wodby stacks using this service
 
 - [Drupal application stack](https://github.com/wodby/stack-drupal)
 
 ## Service entries
+
+### PHP (Drupal 12)
+
+| Property | Manifest configuration |
+| --- | --- |
+| Service name | `drupal12-php` |
+| Type | Application service |
+| Inherits from | [`php`](https://github.com/wodby/service-php) with version constraint `^3.0.0` |
+| Versions | `8.5` |
+| Workloads | `main` (Deployment), primary |
+| Containers | `php` using `wodby/drupal-php`, build target |
+| Service links | Files storage (`files`), required, Solr, optional, Redis, optional |
+| Volumes | Files, 10 GB, shared, linked through `files` |
+| Application build | Git source connection enabled; Dockerfile: `Dockerfile`; boilerplates: Vanilla Drupal |
+| Configuration | 2 settings, 2 generated or fixed tokens |
+| Operations | 3 actions, 1 cron schedules |
+
+Manifest: [`12/service.yml`](12/service.yml)
 
 ### PHP (Drupal 11)
 
@@ -62,7 +80,7 @@ Manifest: [`10/service.yml`](10/service.yml)
 ## Use this service
 
 Use this service through [Drupal application stack](https://github.com/wodby/stack-drupal), or reference `drupal10-php`,
-`drupal11-php` from a custom Wodby stack.
+`drupal11-php` or `drupal12-php` from a custom Wodby stack.
 
 A service is a reusable component and does not deploy by itself. The stack
 defines its links, settings, versions, resources, and relationship to the rest
@@ -82,6 +100,7 @@ updated at the same time.
 Validate the manifests with:
 
 ```bash
+wodby service validate-manifest 12/service.yml --org <org-id>
 wodby service validate-manifest 11/service.yml --org <org-id>
 wodby service validate-manifest 10/service.yml --org <org-id>
 ```

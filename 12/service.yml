@@ -1,0 +1,204 @@
+name: drupal12-php
+type: service
+from: php
+guidance: GUIDANCE.md
+fromVersionConstraint: "^3.0.0"
+fromVersion: "3.4.9"
+title: PHP (Drupal 12)
+labels:
+- drupal
+- drupal12
+
+# Drupal 12 requires PHP 8.5.
+options:
+- version: '8.5'
+  tag: 8.5-r27
+  digest: sha256:139ea46c9d85a802adde5fcb0a00d146f3d3b0160196c2f358a7cb2aca75c94b
+  devTag: 8.5-dev-r27
+  devDigest: sha256:4dc9e49624708f9238a4f784cf8d4e996db2b84c61faf97d60de489beabd762c
+  default: true
+derivatives:
+- name: drupal12-php-sshd
+  icon: ssh
+  title: SSHD
+  args: ['sudo', '/usr/sbin/sshd', '-De']
+  type: ssh
+  default: true
+  required: false
+  endpoints:
+  - name: sshd
+    ports:
+    - name: sshd
+      main: true
+      number: 22
+      protocol: tcp
+  env:
+  - name: SSHD_GATEWAY_PORTS
+    value: clientspecified
+  helm:
+    values:
+    - name: livenessProbe
+      value: ""
+    - name: readinessProbe
+      value: ""
+    - name: containerPort.name
+      value: sshd
+    - name: containerPort.number
+      value: 22
+links:
+- name: db
+  required: true
+- name: files
+  title: Files storage
+  required: true
+  selectors:
+  - type: storage
+- name: solr
+  title: Solr
+  env:
+  - name: SOLR_CLOUD_SERVER
+    value: '{{link.host}}'
+  - name: SOLR_CLOUD_PASSWORD
+    value: '{{link.tokens.password}}'
+    secret: true
+  selectors:
+  - type: search
+    labels:
+    - solr
+- name: redis
+  title: Redis
+  env:
+  - name: REDIS_PORT
+    value: '{{link.port}}'
+  - name: REDIS_HOST
+    value: '{{link.host}}'
+  - name: REDIS_PASSWORD
+    value: '{{link.tokens.password}}'
+    secret: true
+  selectors:
+  - type: datastore
+    labels:
+    - redis
+  - type: datastore
+    labels:
+    - valkey
+
+volumes:
+- name: files
+  title: Files
+  shared: true
+  size: 10
+  link: files
+  path: /mnt/files
+  import:
+    owner: 82
+    group: 82
+
+# Drupal 12 uses Drush 15, which runs only through core's dr command. dr finds
+# the Drupal root itself and needs a full URL to pick the site.
+cron:
+- name: cron
+  title: Drupal cron
+  command: dr --url=${WODBY_PRIMARY_URL} system:cron
+  schedule: 0 0 * * *
+
+env:
+- name: DRUPAL_FILES_SYNC_SALT
+  value: '{{sync_salt}}'
+  secret: true
+- name: DRUPAL_HASH_SALT
+  value: '{{hash_salt}}'
+  secret: true
+- name: DRUPAL_VERSION
+  value: '12'
+- name: HTTP_ROOT
+  # Kubernetes does not expand shell variables in env values, so the root is built from the image's APP_ROOT
+  # (/var/www/html) and the docroot setting.
+  value: '/var/www/html/{{settings.docroot}}'
+- name: WODBY2_SERVICE_INIT_ACTION
+  value: init-drupal
+
+build:
+  connect: true
+  # Drupal CMS is not available for Drupal 12 yet.
+  boilerplates:
+  - name: vanilla
+    title: Vanilla Drupal
+    repo: https://github.com/wodby/drupal-vanilla
+    branch: 12.x
+    default: true
+
+settings:
+- name: docroot
+  title: Drupal root subdirectory
+  description: Composer-based projects have Drupal under 'web' directory by default
+  placeholder: path/relative/to/git/root
+  default: web
+  var: DOCROOT_SUBDIR
+- name: sitedir
+  title: Drupal site dir
+  required: true
+  default: default
+  var: DRUPAL_SITE
+
+tokens:
+- name: sync_salt
+  generate:
+    regex: '[0-9a-z]{32}'
+- name: hash_salt
+  generate:
+    regex: '[0-9a-z]{32}'
+
+actions:
+- name: clear_cache
+  args: ['dr', 'cache:rebuild']
+  type: button
+  title: Rebuild all cache
+- name: user_login
+  args: ['make', 'user-login']
+  type: button
+  title: Generate one-time login link
+- name: updb
+  args: ['dr', 'updatedb', '--no-interaction']
+  type: button
+  title: Apply pending database updates
+
+workloads:
+- name: main
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: '{{helm.release}}'
+  kind: deployment
+  primary: true
+  containers:
+  - name: php
+    image: wodby/drupal-php
+    build: true
+
+# Prepare writable code and upload links before read-only consumers start.
+workspace:
+  preparation:
+  - name: initialize-site
+    command:
+    - /bin/sh
+    - -eu
+    - -c
+    - 'mkdir -p "$FILES_DIR/public"; make -f /usr/local/bin/actions.mk init-drupal'
+    timeoutSeconds: 120
+  # Composer generates the docroot, recipes and Drush commands. Git status shows
+  # only custom modules, themes, profiles and recipes there. A docroot at the
+  # repository root skips the docroot patterns.
+  ignore:
+  - '/{{settings.docroot}}/*'
+  - '!/{{settings.docroot}}/modules/'
+  - '/{{settings.docroot}}/modules/*'
+  - '!/{{settings.docroot}}/modules/custom/'
+  - '!/{{settings.docroot}}/themes/'
+  - '/{{settings.docroot}}/themes/*'
+  - '!/{{settings.docroot}}/themes/custom/'
+  - '!/{{settings.docroot}}/profiles/'
+  - '/{{settings.docroot}}/profiles/*'
+  - '!/{{settings.docroot}}/profiles/custom/'
+  - '/recipes/*'
+  - '!/recipes/custom/'
+  - '/drush/Commands/contrib/'
